@@ -1,0 +1,133 @@
+/* --- Sidebar: signed-in user + logout --- */
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin: 8px 0;
+  border-top: 1px solid rgba(23, 36, 43, 0.1);
+  border-bottom: 1px solid rgba(23, 36, 43, 0.1);
+}
+
+.sidebar-user-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* allow text-overflow to work inside a flex child */
+}
+
+.sidebar-user-name {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #17242B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-user-email {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: rgba(23, 36, 43, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-logout-btn {
+  flex-shrink: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #C1443B;
+  background: rgba(193, 68, 59, 0.08);
+  border: 1px solid rgba(193, 68, 59, 0.25);
+  border-radius: 7px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar-logout-btn:hover {
+  background: rgba(193, 68, 59, 0.16);
+  border-color: rgba(193, 68, 59, 0.4);
+}
+
+/* --- Sidebar: chat list rows --- */
+
+.chat-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.chat-list-item:hover {
+  background: rgba(23, 36, 43, 0.05);
+}
+
+.chat-list-item.active {
+  background: rgba(47, 122, 109, 0.1); /* teal wash, ties to your KB-answer accent */
+}
+
+.chat-list-item-title {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+  color: #17242B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Delete button — quiet by default, coral on intent, matches sidebar-logout-btn's language */
+.chat-list-item-delete {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(23, 36, 43, 0.35);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.chat-list-item:hover .chat-list-item-delete {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.chat-list-item-delete:hover {
+  background: rgba(193, 68, 59, 0.12);
+  color: #C1443B;
+}
+
+.chat-list-item-delete:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+  outline: 2px solid #C1443B;
+  outline-offset: 2px;
+}
+
+.chat-list-item-delete svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+}

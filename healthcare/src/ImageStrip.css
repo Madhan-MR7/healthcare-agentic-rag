@@ -1,0 +1,48 @@
+/* --- ImageStrip: SerpAPI image results under an assistant message --- */
+
+.image-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+  max-width: 560px;
+}
+
+.image-strip-item {
+  position: relative;
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #E4E9E6;
+  border: 1px solid rgba(23, 36, 43, 0.08);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.image-strip-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(23, 36, 43, 0.15);
+}
+
+.image-strip-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.image-strip-source {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3px 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  color: #EEF2F0;
+  background: linear-gradient(to top, rgba(23, 36, 43, 0.75), transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

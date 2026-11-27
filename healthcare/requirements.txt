@@ -1,0 +1,28 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+httpx
+
+# PDF ingestion
+PyMuPDF
+
+# Embeddings + reranking (same models as fitgpt)
+sentence-transformers
+numpy
+
+# Vector DB
+qdrant-client
+
+# LLM
+google-genai
+
+# Chat/user persistence — required now that login exists
+pymongo
+
+# Auth
+pyjwt
+passlib[bcrypt]
+python-multipart
+email-validator
+bcrypt<4.1
